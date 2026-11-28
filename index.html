@@ -431,27 +431,27 @@ function Oval({ p, ar = '.68', ph = 'Photo produit — cadrage ovale' }) {
 
 /* ================================ data ================================ */
 const PRODUCTS = [
-  { id: 'huperano', name: 'Huperano', tagline: "Attire les regards sans jamais voler la lumière à celle qui le porte", price: 420000, cat: 'Sacs', material: "Cuir de vachette, tannage végétal",
+  { id: 'huperano', name: 'Huperano', tagline: "Attire les regards sans jamais voler la lumière à celle qui le porte", price: 420000, cat: 'Sacs', genre: 'Femme', material: "Cuir de vachette, tannage végétal",
     variants: [
       { label: 'Noir Ébène', hex: '#2E2724', slot: 'cs-p-huperano' },
       { label: 'Cuir naturel', hex: '#C2A079', slot: 'cs-p-huperano-alt' },
       { label: 'Bordeaux', hex: '#6A2430', slot: 'cs-p-huperano' }
     ],
     story: { lead: "Une ouverture en éventail, qui part du médaillon et s'ouvre en rayons.", body: "Chaque rayon est coupé, paré puis cousu un à un : la découpe ne tolère aucune reprise, et c'est ce qui donne à la Huperano sa ligne tendue. Tenue à la main ou portée au bras, elle passe du jour au soir sans jamais changer de voix." } },
-  { id: 'radah', name: 'Radah', tagline: "Elle règne à chaque pas", price: 385000, cat: 'Pochettes', material: "Cuir bordeaux, doublure daim",
+  { id: 'radah', name: 'Radah', tagline: "Elle règne à chaque pas", price: 385000, cat: 'Pochettes', genre: 'Femme', material: "Cuir bordeaux, doublure daim",
     story: { lead: "Radah porte son nom comme une démarche : droite, calme, assumée.", body: "Le cuir enveloppe la pièce d'un seul tenant, sans couture apparente sur le dessus. À l'intérieur, la doublure daim fait le reste, en silence." } },
-  { id: 'nafi', name: 'Nafi', tagline: "Le geste juste, répété mille fois", price: 295000, cat: 'Petite maroquinerie', material: "Cuir naturel patiné à la main",
+  { id: 'nafi', name: 'Nafi', tagline: "Le geste juste, répété mille fois", price: 295000, cat: 'Petite maroquinerie', genre: 'Femme', material: "Cuir naturel patiné à la main",
     story: { lead: "Nafi est née de la répétition : le même geste, mille fois, jusqu'à ce que la mesure devienne juste.", body: "Le cuir naturel est patiné à la main avant l'assemblage, ce qui explique que deux pièces ne soient jamais tout à fait identiques. C'est celle que l'on glisse dans la main sans y penser, et que l'on garde des années." } },
-  { id: 'sikadi', name: 'Sikadi', tagline: "Un cuir qui garde la mémoire du jour", price: 510000, cat: 'Sacs', material: "Cuir grainé, ferrures bronze",
+  { id: 'sikadi', name: 'Sikadi', tagline: "Un cuir qui garde la mémoire du jour", price: 510000, cat: 'Sacs', genre: 'Femme', material: "Cuir grainé, ferrures bronze",
     variants: [
       { label: 'Noir Ébène', hex: '#2E2724', slot: 'cs-p-sikadi' },
       { label: 'Cuir naturel', hex: '#C2A079', slot: 'cs-p-sikadi-alt' },
       { label: 'Bordeaux', hex: '#6A2430', slot: 'cs-p-sikadi' }
     ],
     story: { lead: "Le grain de Sikadi retient la lumière comme il retient les jours.", body: "Le cuir fonce, s'adoucit, prend peu à peu la trace de vos gestes ; les ferrures bronze se patinent au même rythme. C'est une pièce qui ne ressemble vraiment à rien tant qu'on ne l'a pas portée." } },
-  { id: 'ayaba', name: 'Ayaba', tagline: "Portée haut, sans jamais être levée", price: 460000, cat: 'Sacs', soon: true, material: "Cuir tressé, pièce d'atelier",
+  { id: 'ayaba', name: 'Ayaba', tagline: "Portée haut, sans jamais être levée", price: 460000, cat: 'Sacs', genre: 'Femme', soon: true, material: "Cuir tressé, pièce d'atelier",
     story: { lead: "Ayaba se porte haut, et se fabrique lentement.", body: "Le tressage se monte brin par brin sur plusieurs jours d'atelier et n'autorise aucune approximation : une seule erreur de tension se voit sur toute la pièce. C'est à ce titre une pièce d'atelier à part entière." } },
-  { id: 'wele', name: 'Wèlè', tagline: "Discrète le matin, souveraine le soir", price: 340000, cat: 'Pochettes', material: "Cuir souple, fermoir aimanté",
+  { id: 'wele', name: 'Wèlè', tagline: "Discrète le matin, souveraine le soir", price: 340000, cat: 'Pochettes', genre: 'Femme', material: "Cuir souple, fermoir aimanté",
     variants: [
       { label: 'Noir Ébène', hex: '#2E2724', slot: 'cs-p-wele' },
       { label: 'Cuir naturel', hex: '#C2A079', slot: 'cs-p-wele-alt' },
@@ -546,7 +546,7 @@ const LABEL = "display:block;font-size:13px;letter-spacing:.08em;color:rgb(70,70
 /* ================================ App ================================ */
 function App() {
   const [s, setS] = useState({
-    route: 'accueil', menu: false, search: false, filters: false, cat: 'Tout', sort: 'default',
+    route: 'accueil', menu: false, menuPieces: false, search: false, filters: false, cat: 'Tout', genre: 'Tout', sort: 'default',
     pid: 'huperano', open: 0, cart: [{ id: 'radah', qty: 1 }], step: 1,
     pstep: 'intro', tries: 0, perr: '', assoc: null, skipped: false,
     authTab: 'connexion', authMsg: '', contactSent: false, legal: 'mentions', pwdVisible: false, loggedIn: false,
@@ -668,7 +668,8 @@ function App() {
       nextImg: e => { e.stopPropagation(); setS(st => ({ ...st, cardImg: { ...st.cardImg, [p.id]: (idx + 1) % imgSlots.length } })); }
     });
   });
-  let shown = s.cat === 'Tout' ? dec.slice() : dec.filter(p => p.cat === s.cat);
+  const byGenre = s.genre === 'Tout' ? dec.slice() : dec.filter(p => p.genre === s.genre);
+  let shown = s.cat === 'Tout' ? byGenre.slice() : byGenre.filter(p => p.cat === s.cat);
   if (s.fDispo === 'Disponible') shown = shown.filter(p => !p.soon);
   if (s.fDispo === 'En rupture de stock') shown = shown.filter(p => p.soon);
   shown = shown.filter(p => p.price <= s.fPrix);
@@ -766,7 +767,7 @@ function App() {
       ring: s.fDispo === d ? 'inset 0 0 0 1px rgb(71,29,27)' : 'inset 0 0 0 1px rgb(0,0,0)',
       dot: s.fDispo === d ? 'rgb(71,29,27)' : 'transparent'
     })),
-    resetFilters: () => set({ cat: 'Tout', fDispo: 'Tout', fPrix: 600000, sort: 'default' }),
+    resetFilters: () => set({ cat: 'Tout', genre: 'Tout', fDispo: 'Tout', fPrix: 600000, sort: 'default' }),
     showTop: s.showTop, newsOk: s.newsOk,
     submitNews: e => { e.preventDefault(); set({ newsOk: true }); },
     goContactRdv: () => go('contact'),
@@ -819,6 +820,8 @@ function App() {
     heroOffset: s.route === 'accueil' ? '-' + s.headerH + 'px' : '0',
     goAccueil: () => go('accueil'), goMaison: () => go('maison'),
     goPieces: () => go('pieces'), goPanier: () => go('panier'),
+    goPiecesGenre: g => go('pieces', { genre: g, cat: 'Tout' }),
+    menuPieces: s.menuPieces, toggleMenuPieces: () => setS(st => ({ ...st, menuPieces: !st.menuPieces })),
     goPaiement: () => s.loggedIn ? go('paiement', { step: 1 }) : setS(p => ({ ...p, loginGate: true })),
     loginGateOpen: s.loginGate,
     closeLoginGate: () => setS(p => ({ ...p, loginGate: false })),
@@ -841,7 +844,7 @@ function App() {
     toggleFilters: () => setS(st => ({ ...st, filters: !st.filters })),
     categories: CATS.map(c => ({
       label: c, pick: () => set({ cat: c }),
-      count: c === 'Tout' ? dec.length : dec.filter(p => p.cat === c).length,
+      count: c === 'Tout' ? byGenre.length : byGenre.filter(p => p.cat === c).length,
       active: s.cat === c,
       boxBg: s.cat === c ? 'rgb(71,29,27)' : 'transparent',
       boxRing: s.cat === c ? 'none' : 'inset 0 0 0 1px rgb(0,0,0)',
@@ -1036,7 +1039,27 @@ function Shell({ v }) {
             <button type="button" aria-label="Fermer" onClick={v.closeOverlays} style={{ width: 44, height: 44, background: 'none', border: 0, color: 'inherit', cursor: 'pointer', fontSize: 22, fontFamily: 'var(--font-body)' }}>×</button>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 22, marginTop: 40, maxWidth: 520 }}>
-            {[['Accueil', v.goAccueil], ['La Maison', v.goMaison], ['Les Pièces', v.goPieces], ['Les règles de tendresse', v.goEntretien], ['Le passeport numérique', v.goPasseport], ['Contact', v.goContact], ['FAQ', v.goFaq]].map(([label, fn]) => (
+            {[['Accueil', v.goAccueil], ['La Maison', v.goMaison]].map(([label, fn]) => (
+              <button key={label} type="button" onClick={fn} className="cs-menu-link" style={{ display: 'inline-block', alignSelf: 'flex-start', textAlign: 'left', background: 'none', border: 0, color: 'inherit', cursor: 'pointer', padding: 0, fontFamily: 'var(--font-display)', fontSize: 'clamp(26px,5vw,40px)', lineHeight: 1.1 }}>{label}</button>
+            ))}
+            <div>
+              <button type="button" onClick={v.toggleMenuPieces} aria-expanded={v.menuPieces} className="cs-menu-link" style={{ display: 'flex', alignItems: 'center', gap: 16, alignSelf: 'flex-start', textAlign: 'left', background: 'none', border: 0, color: 'inherit', cursor: 'pointer', padding: 0, fontFamily: 'var(--font-display)', fontSize: 'clamp(26px,5vw,40px)', lineHeight: 1.1 }}>
+                Les Pièces
+                <span style={{ display: 'flex', transform: v.menuPieces ? 'rotate(180deg)' : 'none', transition: 'transform .32s cubic-bezier(.2,0,0,1)' }}>
+                  <svg width="20" height="20" viewBox="0 0 15 15" fill="none" stroke="currentColor" strokeWidth="1"><path d="M3.7 5.5 7.3 9.1l3.6-3.6" /></svg>
+                </span>
+              </button>
+              <div style={{ display: 'grid', gridTemplateRows: v.menuPieces ? '1fr' : '0fr', transition: 'grid-template-rows .3s cubic-bezier(.2,0,0,1)' }}>
+                <div style={{ overflow: 'hidden', minHeight: 0 }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 12, marginTop: 14, paddingLeft: 'clamp(16px,3vw,26px)', borderLeft: '1px solid rgba(255,255,255,.3)' }}>
+                    {['Tout', 'Femme', 'Homme'].map(g => (
+                      <button key={g} type="button" onClick={() => v.goPiecesGenre(g)} className="cs-menu-link" style={{ display: 'inline-block', alignSelf: 'flex-start', textAlign: 'left', background: 'none', border: 0, padding: 0, color: 'rgba(255,255,255,.85)', cursor: 'pointer', fontFamily: 'var(--font-display)', fontSize: 'clamp(20px,3.2vw,26px)', lineHeight: 1.1 }}>{g}</button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+            {[['Les règles de tendresse', v.goEntretien], ['Le passeport numérique', v.goPasseport], ['Contact', v.goContact], ['FAQ', v.goFaq]].map(([label, fn]) => (
               <button key={label} type="button" onClick={fn} className="cs-menu-link" style={{ display: 'inline-block', alignSelf: 'flex-start', textAlign: 'left', background: 'none', border: 0, color: 'inherit', cursor: 'pointer', padding: 0, fontFamily: 'var(--font-display)', fontSize: 'clamp(26px,5vw,40px)', lineHeight: 1.1 }}>{label}</button>
             ))}
             <div style={{ height: 1, background: 'rgba(255,255,255,.22)', margin: '10px 0' }}></div>
@@ -1468,7 +1491,7 @@ function ScEntretien({ v }) {
 function ScPieces({ v }) {
   return (
     <section style={{ padding: 'clamp(40px,7vw,80px) clamp(20px,5vw,140px) clamp(56px,9vw,110px)', maxWidth: 1640, margin: '0 auto' }}>
-      <h1 style={{ margin: 0, fontFamily: 'var(--font-display)', fontWeight: 400, fontSize: 'clamp(32px,6vw,60px)', lineHeight: 1.06, letterSpacing: '-.02em', color: 'rgb(71,29,27)' }}>Les Pièces</h1>
+      <h1 style={{ margin: 0, fontFamily: 'var(--font-display)', fontWeight: 400, fontSize: 'clamp(32px,6vw,60px)', lineHeight: 1.06, letterSpacing: '-.02em', color: 'rgb(71,29,27)' }}>Les Pièces{v.s.genre !== 'Tout' ? ' ' + v.s.genre : ''}</h1>
 
       <div style={{ position: 'sticky', top: v.headerH, zIndex: 20, margin: 'clamp(32px,5vw,48px) 0 0', left: 0, right: 0, width: '100vw', marginLeft: 'calc(50% - 50vw)', padding: '0 clamp(20px,5vw,140px)', background: v.s.scrolled ? 'rgba(255,255,255,.72)' : 'transparent', backdropFilter: v.s.scrolled ? 'blur(40px)' : 'none', WebkitBackdropFilter: v.s.scrolled ? 'blur(40px)' : 'none', transitionProperty: 'background-color,backdrop-filter', transitionDuration: '.2s' }}>
         <div style={{ maxWidth: 1640, margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 24, borderBottom: '1px solid rgba(0,0,0,.12)' }}>
@@ -1834,7 +1857,7 @@ function ScPanier({ v }) {
                   <p style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: 18, color: 'rgb(71,29,27)' }}>Le plaisir d'offrir</p>
                   {v.s.gift ? (
                     <>
-                      <p style={{ margin: '4px 0 0', fontSize: 13, color: 'rgb(94,94,94)' }}>S'applique aux pièces sans message propre</p>
+                      <p style={{ margin: '4px 0 0', fontSize: 13, color: 'rgb(94,94,94)' }}>S'applique aux pièces qui n'ont pas déjà leur propre message</p>
                       {v.s.gift.kind === 'message'
                         ? <p style={{ margin: '8px 0 0', fontSize: 14, lineHeight: 1.6, fontStyle: 'italic', color: 'rgb(70,70,70)', overflowWrap: 'anywhere' }}>« {v.s.gift.message} »</p>
                         : <p style={{ margin: '8px 0 0', fontSize: 14, color: 'rgb(70,70,70)' }}>Carte vierge</p>}
@@ -1854,8 +1877,11 @@ function ScPanier({ v }) {
               {v.s.giftOpen && (
                 <div onClick={v.closeGift} style={{ position: 'fixed', inset: 0, zIndex: 90, background: 'rgba(0,0,0,.4)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20, animation: 'cs-in .2s ease-out' }}>
                   <form onClick={e => e.stopPropagation()} onSubmit={v.saveGift} role="dialog" aria-modal="true" aria-label="Votre message" style={{ background: 'rgb(255,251,248)', width: 'min(520px,100%)', maxHeight: '100%', overflow: 'auto', padding: 'clamp(22px,4vw,36px)' }}>
-                    <h2 style={{ margin: '0 0 6px', fontFamily: 'var(--font-display)', fontWeight: 400, fontSize: 26, color: 'rgb(71,29,27)' }}>{v.giftModalTitre}</h2>
-                    <p style={{ margin: '0 0 22px', fontSize: 14, lineHeight: 1.6, color: 'rgb(94,94,94)' }}>{v.s.giftTarget ? 'Cette carte accompagnera cette pièce uniquement.' : 'Cette carte accompagnera les pièces sans message propre.'}</p>
+                    <h2 style={{ margin: '0 0 16px', fontFamily: 'var(--font-display)', fontWeight: 400, fontSize: 26, color: 'rgb(71,29,27)' }}>{v.giftModalTitre}</h2>
+                    <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start', padding: '12px 14px', marginBottom: 22, background: 'rgba(71,29,27,.05)', boxShadow: 'inset 0 0 0 1px rgba(71,29,27,.2)' }}>
+                      <span aria-hidden="true" style={{ flex: '0 0 18px', width: 18, height: 18, marginTop: 1, borderRadius: '50%', boxShadow: 'inset 0 0 0 1px rgb(71,29,27)', color: 'rgb(71,29,27)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, fontFamily: 'var(--font-display)' }}>i</span>
+                      <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: 'rgb(71,29,27)' }}>{v.s.giftTarget ? 'Cette carte accompagnera cette pièce uniquement.' : 'Cette carte accompagnera les pièces qui n\'ont pas déjà leur propre message.'}</p>
+                    </div>
                     <div role="radiogroup" aria-label="Type de carte" style={{ display: 'flex', gap: 12, marginBottom: 22 }}>
                       {[{ k: 'message', l: 'Message' }, { k: 'vierge', l: 'Carte vierge' }].map(o => (
                         <button key={o.k} type="button" role="radio" aria-checked={v.s.giftKind === o.k} onClick={() => v.setGiftKind(o.k)}
@@ -1921,30 +1947,6 @@ function ScPaiement({ v }) {
           )}
         <form onSubmit={v.submitLivraison} onInvalidCapture={frInvalid} onInputCapture={frClear} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,300px),1fr))', gap: 'clamp(28px,4vw,64px)', alignItems: 'start' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>
-            <div>
-              <p style={{ margin: '0 0 12px', fontSize: 12, letterSpacing: '.18em', textTransform: 'uppercase', color: 'rgb(94,94,94)' }}>Coordonnées</p>
-              {v.loggedIn ? (
-                <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-                    <div>
-                      <p style={{ margin: 0, fontSize: 13, color: 'rgb(94,94,94)' }}>Adresse e-mail</p>
-                      <p style={{ margin: '4px 0 0', fontSize: 16, color: 'rgb(0,0,0)' }}>{v.profile.email}</p>
-                    </div>
-                    <div>
-                      <p style={{ margin: 0, fontSize: 13, color: 'rgb(94,94,94)' }}>Téléphone</p>
-                      <p style={{ margin: '4px 0 0', fontSize: 16, color: 'rgb(0,0,0)' }}>{v.profile.telephone}</p>
-                    </div>
-                  </div>
-                  <button type="button" onClick={v.goProfilInfos} style={{ background: 'none', border: 0, padding: 0, color: 'rgb(71,29,27)', cursor: 'pointer', fontSize: 14, borderBottom: '1px solid rgb(71,29,27)' }}>Modifier</button>
-                </div>
-              ) : (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-                  <label style={st(LABEL)}>Adresse e-mail<input name="email" type="email" required defaultValue={v.s.livraisonData.email || ''} placeholder="exemple@domain.com" style={st(INPUT)} /></label>
-                  <label style={st(LABEL)}>Téléphone<input name="tel" type="tel" required defaultValue={v.s.livraisonData.tel || ''} placeholder="+225 07 00 00 00 00" style={st(INPUT)} /></label>
-                </div>
-              )}
-            </div>
-
             <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
               <p style={{ margin: 0, fontSize: 12, letterSpacing: '.18em', textTransform: 'uppercase', color: 'rgb(94,94,94)' }}>Mode de réception</p>
               <p style={{ margin: 0, fontSize: 14, color: 'rgb(70,70,70)', textAlign: 'right' }}>Livraison à votre adresse · À partir de 2 000 FCFA</p>
