@@ -493,9 +493,10 @@ const REGLES_TENDRESSE = [
   { n: '04', title: 'Patine', body: "Texte provisoire. Le cuir vit avec vous : sa patine s'installe avec le temps et les gestes du quotidien, sans qu'il soit nécessaire d'intervenir." }
 ];
 const ACC = [
-  { title: "Matière et fabrication", body: "Texte provisoire. Cuir tanné au végétal, coupé et cousu à la main, pièce par pièce. Comptez trois semaines de fabrication." },
-  { title: "Livraison et retours", body: "Texte provisoire. Remise en main propre à Abidjan, livraison suivie en Côte d'Ivoire et à l'international. Retour possible sous quatorze jours, la pièce non portée." },
-  { title: "Passeport numérique", body: "Texte provisoire. Un certificat d'origine numéroté est glissé dans le coffret. Son QR code ouvre le passeport numérique de votre pièce." }
+  { title: "Description", body: "Texte provisoire. Cuir tanné au végétal, coupé et cousu à la main, pièce par pièce. Comptez trois semaines de fabrication." },
+  { title: "Règles de tendresse", body: "Texte provisoire. Un cuir se porte comme il se soigne : avec douceur, et sans précipitation. Nettoyage, exposition, rangement et patine — quelques gestes simples suffisent à l'accompagner dans le temps." },
+  { title: "Passeport numérique", body: "Texte provisoire. Un certificat d'origine numéroté est glissé dans le coffret. Son QR code ouvre le passeport numérique de votre pièce." },
+  { title: "Livraison et retours", body: "Texte provisoire. Remise en main propre à Abidjan, livraison suivie en Côte d'Ivoire et à l'international. Retour possible sous quatorze jours, la pièce non portée." }
 ];
 const FAQ = [
   { cat: "Contact", q: "Comment puis-je contacter la Maison Carole Sessegnon ?", a: "Chaque pièce de la Maison Carole Sessegnon est confectionnée à la main à partir de cuir sélectionné avec soin. Pour toute question sur nos créations, nos délais de fabrication ou une commande en cours, notre équipe est disponible par e-mail ou via nos réseaux sociaux. Nous nous engageons à vous répondre sous 48 heures." },
@@ -2755,6 +2756,11 @@ function ScCommande({ v }) {
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: 16, fontSize: 15, padding: '8px 0', color: 'rgb(70,70,70)' }}><span>Livraison</span><span>{o.shipping}</span></div>
         <div style={{ height: 1, background: 'rgba(0,0,0,.15)', margin: '12px 0' }}></div>
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: 16, fontSize: 18 }}><span>Total</span><span style={{ fontVariantNumeric: 'tabular-nums' }}>{o.total}</span></div>
+      </div>
+
+      <div style={{ marginTop: 36, paddingTop: 28, borderTop: '1px solid rgba(0,0,0,.15)' }}>
+        <p style={{ margin: '0 0 10px', fontSize: 12, letterSpacing: '.18em', textTransform: 'uppercase', color: 'rgb(94,94,94)' }}>Livraison et retours</p>
+        <p style={{ margin: 0, fontSize: 15, lineHeight: 1.7, color: 'rgb(70,70,70)' }}>{ACC.find(a => a.title === 'Livraison et retours').body}</p>
       </div>
 
       <div style={{ display: 'flex', gap: 18, flexWrap: 'wrap', marginTop: 36 }}>
