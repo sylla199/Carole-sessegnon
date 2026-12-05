@@ -120,6 +120,7 @@
     .cs-pieces-grid{grid-template-columns:repeat(2,1fr) !important;gap:20px 12px !important}
     .cs-cookie-banner{padding:14px 16px !important}
     .cs-cookie-banner p{font-size:13px !important}
+    .cs-logingate-dialog{max-height:calc(100vh - 40px) !important;overflow-y:auto !important}
   }
 </style>
 </head>
@@ -1137,7 +1138,7 @@ function Shell({ v }) {
 
       {v.loginGateOpen && (
         <div onClick={v.closeLoginGate} role="presentation" style={{ position: 'fixed', inset: 0, zIndex: 95, background: 'rgba(0,0,0,.45)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20, animation: 'cs-in .2s ease-out' }}>
-          <div onClick={e => e.stopPropagation()} role="dialog" aria-modal="true" aria-label="Se connecter pour continuer" style={{ position: 'relative', display: 'flex', flexWrap: 'wrap', width: 'min(1040px,100%)', maxHeight: '100%', overflow: 'hidden', boxShadow: '0 30px 60px -20px rgba(0,0,0,.4)' }}>
+          <div onClick={e => e.stopPropagation()} role="dialog" aria-modal="true" aria-label="Se connecter pour continuer" className="cs-logingate-dialog" style={{ position: 'relative', display: 'flex', flexWrap: 'wrap', width: 'min(1040px,100%)', maxHeight: '100%', overflow: 'hidden', boxShadow: '0 30px 60px -20px rgba(0,0,0,.4)' }}>
             <button type="button" aria-label="Fermer" onClick={v.closeLoginGate} style={{ position: 'absolute', top: 18, right: 18, zIndex: 2, background: 'none', border: 0, padding: 6, cursor: 'pointer', color: 'rgb(71,29,27)' }}>
               <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M1 1l16 16M17 1L1 17" /></svg>
             </button>

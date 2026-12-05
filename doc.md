@@ -194,6 +194,7 @@ Commit du 02/11
 - « Continuer en tant qu'invité » ferme le pop-up et poursuit normalement vers le paiement : **le mode invité reste pleinement disponible**, ce pop-up est un choix explicite, pas un blocage.
 - Un visiteur déjà connecté ne voit pas ce pop-up : il accède directement au paiement, comme avant.
 - Aucun nouveau champ de données : ce pop-up ne change rien à ce que reçoit le back-office, seulement le parcours affiché avant d'y arriver.
+- ⚠️ **Bug corrigé le 05/12** : sur un écran mobile étroit, les deux panneaux de ce pop-up passent l'un sous l'autre (au lieu de côte à côte), ce qui pousse sa hauteur totale bien au-delà de l'écran. La fenêtre avait `overflow: hidden` : le bouton « Continuer en tant qu'invité » se retrouvait hors champ, sans aucun moyen d'y accéder (le défilement de la page ne fait rien à une fenêtre en position fixe). La fenêtre devient défilable en elle-même sous 700 px de large, pour que son contenu reste toujours atteignable. Aucune donnée concernée.
 
 ## 14. Adresse de livraison : nouveaux champs (nom de l'adresse, second téléphone, ville, pays)
 
