@@ -128,6 +128,7 @@
     .cs-logingate-actions{position:static !important;left:auto !important;right:auto !important;bottom:auto !important;padding:0 20px 20px !important;gap:10px !important}
     .cs-logingate-panel2{min-height:0 !important;padding:20px !important;gap:14px !important}
     .cs-logingate-panel2 h2{font-size:19px !important}
+    .cs-field-pair{grid-template-columns:1fr !important}
   }
 </style>
 </head>
@@ -1966,7 +1967,7 @@ function ScPaiement({ v }) {
                       <option>Autre</option>
                     </select>
                   </label>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,150px),1fr))', gap: 16 }}>
+                  <div className="cs-field-pair" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,150px),1fr))', gap: 16 }}>
                     <label style={st(LABEL)}>Prénom<input name="prenom" required defaultValue={v.s.livraisonData.prenom || ''} style={st(INPUT)} /></label>
                     <label style={st(LABEL)}>Nom<input name="nom" required defaultValue={v.s.livraisonData.nom || ''} style={st(INPUT)} /></label>
                   </div>
@@ -2008,7 +2009,7 @@ function ScPaiement({ v }) {
                 <div style={{ marginTop: 16 }}>
                   <p style={{ margin: '0 0 12px', fontSize: 12, letterSpacing: '.18em', textTransform: 'uppercase', color: 'rgb(94,94,94)' }}>Adresse de facturation</p>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,150px),1fr))', gap: 16 }}>
+                    <div className="cs-field-pair" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,150px),1fr))', gap: 16 }}>
                       <label style={st(LABEL)}>Prénoms<input name="factprenom" defaultValue={v.s.livraisonData.factprenom || ''} style={st(INPUT)} /></label>
                       <label style={st(LABEL)}>Nom<input name="factnom" defaultValue={v.s.livraisonData.factnom || ''} style={st(INPUT)} /></label>
                     </div>
@@ -2053,7 +2054,7 @@ function ScPaiement({ v }) {
                   </button>
                   {v.carteOpen && (
                     <div style={{ marginTop: 16, display: 'flex', flexDirection: 'column', gap: 16 }}>
-                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,150px),1fr))', gap: 16 }}>
+                      <div className="cs-field-pair" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,150px),1fr))', gap: 16 }}>
                         <label style={st(LABEL)}>Nom du titulaire<input name="cardnom" placeholder="Kouassi" style={st(INPUT.replace('--color-secondary-50', 'rgb(174,174,174)'))} /></label>
                         <label style={st(LABEL)}>Prénoms du titulaire<input name="cardprenom" placeholder="Jean" style={st(INPUT.replace('--color-secondary-50', 'rgb(174,174,174)'))} /></label>
                       </div>
@@ -2506,7 +2507,7 @@ function ScConnexion({ v }) {
       <h1 style={{ margin: '0 0 28px', fontFamily: 'var(--font-display)', fontWeight: 400, fontSize: 'clamp(26px,4vw,40px)', color: 'rgb(71,29,27)' }}>{v.authTitle}</h1>
       <form onSubmit={v.submitAuth} style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
         {v.isSignup && (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,150px),1fr))', gap: 16 }}>
+          <div className="cs-field-pair" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,150px),1fr))', gap: 16 }}>
             <label style={st(LABEL)}>Prénom<input name="prenom" required style={st(INPUT)} /></label>
             <label style={st(LABEL)}>Nom<input name="nom" required style={st(INPUT)} /></label>
           </div>
@@ -2632,12 +2633,12 @@ function ScProfil({ v }) {
               {addrOpen ? (
                 <form onSubmit={handleAddAddress} style={{ marginTop: 26, display: 'flex', flexDirection: 'column', gap: 16, maxWidth: 420 }}>
                   <label style={st(LABEL)}>Nom de l'adresse<input name="label" required placeholder="Maison, Bureau…" style={st(FIELD)} /></label>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,150px),1fr))', gap: 16 }}>
+                  <div className="cs-field-pair" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,150px),1fr))', gap: 16 }}>
                     <label style={st(LABEL)}>Prénom<input name="prenom" required style={st(FIELD)} /></label>
                     <label style={st(LABEL)}>Nom<input name="nom" required style={st(FIELD)} /></label>
                   </div>
                   <label style={st(LABEL)}>Adresse<input name="adresse" required placeholder="RUE F17" style={st(FIELD)} /></label>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,150px),1fr))', gap: 16 }}>
+                  <div className="cs-field-pair" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,150px),1fr))', gap: 16 }}>
                     <label style={st(LABEL)}>Code postal (facultatif)<input name="codepostal" style={st(FIELD)} /></label>
                     <label style={st(LABEL)}>Ville<input name="ville" required placeholder="Abidjan" style={st(FIELD)} /></label>
                   </div>
