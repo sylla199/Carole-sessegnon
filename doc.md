@@ -203,8 +203,8 @@ Quatre champs ajoutés à l'adresse de livraison, en plus de ceux déjà listés
 
 | Champ | Type | Règle |
 |---|---|---|
-| `adresse_nom` | texte | facultatif — nom donné à l'adresse par le client (ex. « Maison », « Bureau ») |
-| `tel_livraison2` | texte | facultatif — second numéro de téléphone du destinataire, révélé par le lien « Ajouter un numéro » |
+| `adresse_nom` | texte | facultatif — nom donné à l'adresse par le client (ex. « Maison », « Bureau ») — ⚠️ **retiré le 05/12, voir point 21** |
+| `tel_livraison2` | texte | facultatif — second numéro de téléphone du destinataire, révélé par le lien « Ajouter un numéro » — ⚠️ **retiré le 05/12, voir point 21** |
 | `ville` | texte | **obligatoire** |
 | `pays` | liste | **obligatoire** — Côte d'Ivoire par défaut ; options actuelles : Côte d'Ivoire, Sénégal, France, Autre |
 
@@ -221,7 +221,7 @@ Commit du 02/11
   - Avec « à quelqu'un d'autre » : tous ces champs réapparaissent, inchangés par rapport au point 11. ⚠️ **Depuis le 16/11, l'e-mail du destinataire n'est plus demandé — voir point 17.**
   - Le back-office doit donc prévoir que, pour certaines commandes, le nom/contact du destinataire soit absent de la ligne de livraison : dans ce cas, c'est l'acheteur lui-même qui réceptionne, ses coordonnées déjà connues (`email`/`tel` de l'étape « Coordonnées ») font foi.
 
-- **Nouvel onglet « Mes adresses »** dans l'espace client (menu Mon compte, après « Mes pièces ») : liste des adresses nommées du client (nom de l'adresse, prénom, nom, adresse, ville, téléphone), avec suppression et ajout d'une nouvelle adresse via un petit formulaire.
+- **Nouvel onglet « Mes adresses »** dans l'espace client (menu Mon compte, après « Mes pièces ») : liste des adresses nommées du client (nom de l'adresse, prénom, nom, adresse, ville, téléphone), avec suppression et ajout d'une nouvelle adresse via un petit formulaire. ⚠️ **Cet onglet existe toujours tel quel (non concerné par le point 21) ; seul son usage dans le tunnel de commande (ci-dessous et point 16) est retiré.**
   - Ceci répond directement à la remarque du point 14 : donner un nom à une adresse n'avait de sens que si elle pouvait être gérée dans la durée.
   - **Toujours en maquette** : les adresses ajoutées ou supprimées ne vivent que dans la page (deux adresses de démonstration au chargement, « Maison » et « Bureau »). Rien n'est encore enregistré côté serveur.
   - À prévoir côté back-office : une table d'adresses par client (nom, destinataire, rue, ville, code postal, téléphone).
@@ -229,6 +229,8 @@ Commit du 02/11
 ## 16. Checkout connecté : coordonnées en lecture seule et sélection d'une adresse enregistrée
 
 Commit du 02/11
+
+⚠️ **Le deuxième et le troisième point ci-dessous (sélection d'une adresse enregistrée dans le tunnel) sont retirés depuis le 05/12 — voir point 21.** Le premier point (coordonnées en lecture seule) ne concerne de toute façon plus l'étape Livraison depuis le point 20 (le bloc Coordonnées y a été retiré).
 
 - **Coordonnées (e-mail, téléphone)** à l'étape 1 du paiement : pour un visiteur **connecté**, ces deux champs ne sont plus des champs de saisie — ils affichent en lecture seule l'e-mail et le téléphone du compte, avec un lien « Modifier » qui renvoie vers Mon compte → Informations. Un visiteur non connecté continue de les saisir normalement.
 - **Sélection d'une adresse enregistrée** : complète directement le point 15 (« rien n'est encore relié au formulaire de livraison »). Un visiteur connecté voit désormais, dans le bloc « Adresse de livraison », ses adresses enregistrées (celles du point 15) sous la même forme de carte que dans « Mes adresses » (nom de l'adresse, destinataire, rue et ville, téléphone), cliquables pour les choisir, plus une carte « + Nouvelle adresse ».
@@ -253,11 +255,11 @@ Ce qui change pour les données reçues :
 | `prenom` / `nom` | Idem : demandés dans tous les cas, plus seulement pour « à quelqu'un d'autre » |
 | `entreprise` | **Nouveau champ**, texte, facultatif |
 | `email_livraison` | **Retiré.** Le site ne redemande plus l'e-mail du destinataire ; l'e-mail de l'acheteur (saisi dans « Coordonnées ») reste la seule adresse e-mail de la commande |
-| `codepostal` | **Devient obligatoire.** La note « uniquement pour les commandes hors Côte d'Ivoire » (point 11) est retirée : le champ est désormais demandé pour toutes les livraisons, y compris en Côte d'Ivoire |
-| `indicatif` | **Nouveau champ**, liste : Côte d'Ivoire (+225), Sénégal (+221), France (+33), Autre. Valeur par défaut +225 |
-| `tel_livraison` | **Ne contient plus que le numéro local** (ex. « 07 00 00 00 00 ») — l'indicatif est désormais dans le champ `indicatif` séparé, alors qu'il était inclus dans ce même champ auparavant (ex. « +225 07 00 00 00 00 ») |
+| `codepostal` | **Devient obligatoire.** La note « uniquement pour les commandes hors Côte d'Ivoire » (point 11) est retirée : le champ est désormais demandé pour toutes les livraisons, y compris en Côte d'Ivoire — ⚠️ **revu le 05/12, voir point 21 : le champ est redevenu masqué pour la Côte d'Ivoire, mais désormais par un vrai lien avec le champ Pays** |
+| `indicatif` | **Nouveau champ**, liste : Côte d'Ivoire (+225), Sénégal (+221), France (+33), Autre. Valeur par défaut +225 — ⚠️ **retiré le 05/12, voir point 21** |
+| `tel_livraison` | **Ne contient plus que le numéro local** (ex. « 07 00 00 00 00 ») — l'indicatif est désormais dans le champ `indicatif` séparé, alors qu'il était inclus dans ce même champ auparavant (ex. « +225 07 00 00 00 00 ») — ⚠️ **revu le 05/12 : `indicatif` disparaît, `tel_livraison` reprend le numéro complet avec indicatif inclus, voir point 21** |
 
-**Point d'attention pour le back-office** : pour reconstituer le numéro complet, il faut désormais concaténer `indicatif` + `tel_livraison`, et non plus lire `tel_livraison` seul.
+**Point d'attention pour le back-office** : pour reconstituer le numéro complet, il faut désormais concaténer `indicatif` + `tel_livraison`, et non plus lire `tel_livraison` seul. ⚠️ **Ceci ne vaut plus depuis le 05/12 — voir point 21.**
 
 Le choix « Je livre à moi-même / à quelqu'un d'autre » (point 15) reste affiché, mais ne change plus que l'affichage du second numéro de téléphone facultatif et de la note « pour que le livreur puisse joindre le destinataire » : la civilité, le prénom/nom et le téléphone sont désormais communs aux deux cas. ⚠️ **Depuis le 16/11 (toujours le même jour), ce paragraphe n'est plus vrai : voir point 18, ce choix est retiré.**
 
@@ -292,6 +294,49 @@ Commit du 28/11
 - **Visiteur connecté** : aucun changement de fond, l'e-mail et le téléphone restent ceux du compte ; ils ne sont simplement plus affichés/modifiables depuis cette page.
 - **⚠️ Visiteur non connecté (invité)** : plus aucun champ e-mail ni téléphone de l'acheteur n'est demandé par défaut sur cette étape. Le seul e-mail encore collecté est celui, facultatif, de l'adresse de facturation (`factemail`), si le client active « Adresse de facturation différente ». Le seul téléphone encore collecté est celui du destinataire de la livraison (`tel_livraison`, point 17), qui peut être la même personne que l'acheteur sans que ce soit garanti.
 - **Point d'attention pour le back-office** : une commande passée en invité peut désormais arriver sans aucune adresse e-mail exploitable pour une confirmation de commande. À signaler à la cliente si une confirmation par e-mail est nécessaire : il faudra soit réintroduire un champ e-mail obligatoire dans le tunnel invité, soit accepter que certaines commandes invité n'aient pas de contact e-mail.
+
+## 21. Livraison : formulaire simplifié d'après le croquis de la cliente, code postal lié au pays, adresses enregistrées retirées du tunnel
+
+Commit du 05/12
+
+À la demande de la cliente (nouveau croquis), le bloc « Adresse de livraison » de l'étape 1 du paiement est simplifié. **Ceci modifie ce que décrivaient les points 11, 14, 15, 16 et 17.**
+
+Nouvel ordre d'affichage, et la totalité des champs désormais demandés : Pays/Région, Prénom/Nom, Entreprise (facultatif), Adresse, Appartement/suite (facultatif), Ville, Code postal (si pertinent, voir plus bas), Téléphone.
+
+### Champs retirés
+
+| Champ | Ce qui change |
+|---|---|
+| `civilite` | **Retiré.** Plus demandé du tout. |
+| `adresse_nom` | **Retiré.** Le client ne nomme plus son adresse dans le tunnel (point 14). |
+| `indicatif` | **Retiré.** Le téléphone redevient un champ unique, indicatif inclus (ex. « +225 07 00 00 00 00 »), comme avant le point 17. |
+| `tel_livraison2` | **Retiré**, avec le lien « Ajouter un numéro » qui le faisait apparaître. Il n'y a plus de second numéro de téléphone. |
+
+### Code postal : de nouveau masqué pour la Côte d'Ivoire, mais désormais réactif au pays choisi
+
+Le point 17 l'avait rendu obligatoire pour tous les pays. Depuis ce commit :
+- **masqué et non envoyé** quand `pays` vaut « Côte d'Ivoire » ;
+- **affiché et obligatoire** pour tout autre pays (Sénégal, France, Autre) ;
+- ce comportement est réactif : si le client change le champ Pays/Région, le champ Code postal apparaît ou disparaît immédiatement, sans recharger la page.
+
+Le back-office doit donc accepter que `codepostal` soit absent de la commande selon le pays choisi — ce n'est pas un oubli du client.
+
+### Les adresses enregistrées disparaissent du tunnel de commande
+
+Le sélecteur de cartes « Utiliser une adresse enregistrée » / « + Nouvelle adresse » (points 15 et 16) **est entièrement retiré de l'étape Livraison**. Un client connecté voit désormais le même formulaire vide que tout le monde, à chaque commande.
+
+**L'onglet « Mes adresses » de l'espace client (point 15) n'est pas concerné et continue d'exister tel quel** — seule la case de son utilisation automatique en tunnel de commande disparaît.
+
+### Nouveau champ `saveCoords`
+
+Une case à cocher **« Sauvegarder mes coordonnées pour la prochaine fois »** remplace le sélecteur d'adresses. Champ : `saveCoords`, booléen, décoché par défaut.
+
+⚠️ **Ce champ n'est câblé à rien pour l'instant.** Cocher la case ne sauvegarde rien nulle part (ni `localStorage`, ni compte, ni serveur) : c'est une intention affichée, à implémenter. Quand le back-office s'en empare, il faudra décider : pour un client connecté, l'enregistrer comme une nouvelle entrée de « Mes adresses » ? Pour un invité, proposer la création de compte ? Ce choix reste ouvert.
+
+### Autres changements, sans impact sur les données
+
+- « Plus de précision » est renommé **« Appartement, suite, etc. (facultatif) »** — même champ `precision`, seul le libellé change.
+- Un petit « ? » apparaît à côté du champ Téléphone, avec une bulle d'aide (« Pour que le livreur puisse vous joindre en cas de besoin. ») au survol — aucune donnée concernée.
 
 ## Sans impact back-office
 
